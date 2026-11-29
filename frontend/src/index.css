@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles */
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply font-body text-gray-900 antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Heading styles */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold text-gray-900;
+  }
+  
+  h1 { @apply text-display-xl; }
+  h2 { @apply text-display-lg; }
+  h3 { @apply text-display-md; }
+  h4 { @apply text-display-sm; }
+  h5 { @apply text-heading-xl; }
+  h6 { @apply text-heading-lg; }
+  
+  /* Focus styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  }
+  
+  ::selection {
+    @apply bg-primary-500/20 text-primary-900;
+  }
+}
+
+/* Component styles */
+@layer components {
+  /* Button variants */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-body font-medium rounded-xl px-6 py-3 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800 focus-visible:ring-primary-500 shadow-soft hover:shadow-medium;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-secondary-600 text-white hover:bg-secondary-700 active:bg-secondary-800 focus-visible:ring-secondary-500 shadow-soft hover:shadow-medium;
+  }
+  
+  .btn-accent {
+    @apply btn bg-accent-600 text-white hover:bg-accent-700 active:bg-accent-800 focus-visible:ring-accent-500 shadow-soft hover:shadow-medium;
+  }
+  
+  .btn-outline {
+    @apply btn border-2 border-primary-600 text-primary-600 bg-transparent hover:bg-primary-50 active:bg-primary-100 focus-visible:ring-primary-500;
+  }
+  
+  .btn-ghost {
+    @apply btn text-gray-700 bg-transparent hover:bg-gray-100 active:bg-gray-200 focus-visible:ring-gray-500;
+  }
+  
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 active:bg-red-800 focus-visible:ring-red-500 shadow-soft hover:shadow-medium;
+  }
+  
+  .btn-lg {
+    @apply px-8 py-4 text-body-lg rounded-2xl;
+  }
+  
+  .btn-sm {
+    @apply px-4 py-2 text-body-sm rounded-lg;
+  }
+  
+  .btn-xl {
+    @apply px-10 py-5 text-heading-sm rounded-2xl;
+  }
+  
+  /* Input styles */
+  .input {
+    @apply w-full px-4 py-3.5 text-body bg-white border border-gray-300 rounded-xl placeholder:text-gray-400 transition-all duration-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-none disabled:bg-gray-50 disabled:cursor-not-allowed;
+  }
+  
+  .input-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/20;
+  }
+  
+  .input-success {
+    @apply border-green-500 focus:border-green-500 focus:ring-green-500/20;
+  }
+  
+  .label {
+    @apply block text-body-sm font-medium text-gray-700 mb-1.5;
+  }
+  
+  .form-error {
+    @apply text-body-sm text-red-600 mt-1.5 flex items-center gap-1;
+  }
+  
+  .form-hint {
+    @apply text-body-sm text-gray-500 mt-1.5;
+  }
+  
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-2xl border border-gray-100 shadow-soft overflow-hidden transition-all duration-300 hover:shadow-medium;
+  }
+  
+  .card-hover {
+    @apply card hover:-translate-y-1 hover:shadow-large;
+  }
+  
+  .card-padded {
+    @apply card p-6 md:p-8;
+  }
+  
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 text-caption font-semibold rounded-full;
+  }
+  
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-700;
+  }
+  
+  .badge-secondary {
+    @apply badge bg-secondary-100 text-secondary-700;
+  }
+  
+  .badge-accent {
+    @apply badge bg-accent-100 text-accent-700;
+  }
+  
+  .badge-success {
+    @apply badge bg-green-100 text-green-700;
+  }
+  
+  .badge-warning {
+    @apply badge bg-yellow-100 text-yellow-700;
+  }
+  
+  .badge-danger {
+    @apply badge bg-red-100 text-red-700;
+  }
+  
+  .badge-info {
+    @apply badge bg-blue-100 text-blue-700;
+  }
+  
+  .badge-gray {
+    @apply badge bg-gray-100 text-gray-700;
+  }
+  
+  /* Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Section */
+  .section {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+  
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-orange {
+    @apply bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent;
+  }
+  
+  /* Animations */
+  .animate-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+  
+  /* Skeleton loader */
+  .skeleton {
+    @apply bg-gray-200 animate-pulse rounded;
+  }
+  
+  .skeleton-text {
+    @apply skeleton h-4 w-full mb-2;
+  }
+  
+  .skeleton-title {
+    @apply skeleton h-6 w-3/4 mb-4;
+  }
+  
+  .skeleton-avatar {
+    @apply skeleton rounded-full w-12 h-12;
+  }
+  
+  .skeleton-card {
+    @apply skeleton p-6 space-y-4;
+  }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full hover:bg-gray-400;
+  }
+  
+  /* Print styles */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+  
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg;
+  }
+  
+  .glass-dark {
+    @apply bg-gray-900/80 backdrop-blur-lg;
+  }
+}
+
+/* Bootstrap overrides for integration */
+@layer components {
+  /* Make Bootstrap components work with our design system */
+  .btn-bs-primary {
+    @apply btn-primary;
+  }
+  
+  .btn-bs-secondary {
+    @apply btn bg-gray-600 text-white hover:bg-gray-700;
+  }
+  
+  .btn-bs-success {
+    @apply btn-secondary;
+  }
+  
+  .btn-bs-danger {
+    @apply btn-danger;
+  }
+  
+  .btn-bs-outline-primary {
+    @apply btn-outline;
+  }
+  
+  .form-control {
+    @apply input;
+  }
+  
+  .form-select {
+    @apply input appearance-none bg-no-repeat bg-right pr-10;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-size: 16px 12px;
+    background-position: right 0.75rem center;
+  }
+  
+  .form-label {
+    @apply label;
+  }
+  
+  .card-bs {
+    @apply card;
+  }
+  
+  .badge-bs-primary {
+    @apply badge-primary;
+  }
+  
+  .badge-bs-secondary {
+    @apply badge-gray;
+  }
+  
+  .badge-bs-success {
+    @apply badge-success;
+  }
+  
+  .badge-bs-danger {
+    @apply badge-danger;
+  }
+  
+  .badge-bs-warning {
+    @apply badge-warning;
+  }
+  
+  .badge-bs-info {
+    @apply badge-info;
+  }
+  
+  .alert {
+    @apply p-4 rounded-xl border-l-4 flex items-start gap-3;
+  }
+  
+  .alert-primary {
+    @apply bg-primary-50 border-primary-500 text-primary-900;
+  }
+  
+  .alert-secondary {
+    @apply bg-gray-50 border-gray-500 text-gray-900;
+  }
+  
+  .alert-success {
+    @apply bg-green-50 border-green-500 text-green-900;
+  }
+  
+  .alert-danger {
+    @apply bg-red-50 border-red-500 text-red-900;
+  }
+  
+  .alert-warning {
+    @apply bg-yellow-50 border-yellow-500 text-yellow-900;
+  }
+  
+  .alert-info {
+    @apply bg-blue-50 border-blue-500 text-blue-900;
+  }
+}
