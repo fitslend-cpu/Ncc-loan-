@@ -280,6 +280,15 @@ export const loanStatusConfig = {
 }
 
 /**
+ * Get Lucide icon component for loan status
+ */
+export function getStatusIcon(status) {
+  const config = loanStatusConfig[status] || { icon: 'circle' }
+  // Return icon name as string - components will import from lucide-react
+  return config.icon
+}
+
+/**
  * Payment status labels
  */
 export const paymentStatusConfig = {

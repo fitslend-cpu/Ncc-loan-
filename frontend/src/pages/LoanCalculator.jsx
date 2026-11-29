@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Calculator, CreditCard, TrendingUp, AlertCircle, CheckCircle, Info } from 'lucide-react'
-import { formatNaira, calculateRepayment, loanProducts: sampleProducts } from '../utils/formatters'
+import { formatNaira, calculateRepayment } from '../utils/formatters'
 import api from '../utils/api'
 
 const products = [
